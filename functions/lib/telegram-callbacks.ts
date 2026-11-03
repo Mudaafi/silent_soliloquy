@@ -1,5 +1,6 @@
 import type { TeleCallbackQuery } from './telegram'
 import { callbackStartVerify } from './flows/start-flow'
+import { isOfferButton, runOfferCallback } from './flows/wiki-followup-flow'
 import {
   isProposalButton,
   runProposalCallback,
@@ -7,6 +8,7 @@ import {
 
 export async function runCallbackFlow(callback: TeleCallbackQuery) {
   if (isProposalButton(callback.data)) return runProposalCallback(callback)
+  if (isOfferButton(callback.data)) return runOfferCallback(callback)
   // Every other button is "Log Me In!", whose callback data is the seshId
   const seshId = callback.data
   if (!seshId) return

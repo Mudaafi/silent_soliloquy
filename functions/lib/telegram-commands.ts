@@ -2,6 +2,7 @@ import { tele } from './telegram'
 import type { TeleIdType, TeleMessage } from './telegram'
 import { runFindFlow } from './flows/find-flow'
 import { runStart } from './flows/start-flow'
+import { runWikiFollowupFlow } from './flows/wiki-followup-flow'
 import { runWikiProposalsFlow } from './flows/wiki-proposals-flow'
 import { runWikiReflectFlow } from './flows/wiki-reflect-flow'
 
@@ -20,6 +21,7 @@ const COMMANDS = [
   '/find',
   '/wiki_reflect',
   '/wiki_proposals',
+  '/wiki_followup',
 ]
 
 export function isCommand(msg: TeleMessage): msg is TeleMessageCommand {
@@ -48,6 +50,10 @@ export async function runCommand(msg: TeleMessageCommand) {
     case '/wiki_proposals':
       // Also completed by an external server
       return _runWikiProposals(msg)
+
+    case '/wiki_followup':
+      // Also completed by an external server
+      return _runWikiFollowup(msg)
   }
 }
 
@@ -72,6 +78,10 @@ async function _runWikiReflect(msg: TeleMessage) {
 
 async function _runWikiProposals(msg: TeleMessage) {
   return runWikiProposalsFlow(msg)
+}
+
+async function _runWikiFollowup(msg: TeleMessage) {
+  return runWikiFollowupFlow(msg)
 }
 
 // ---- Utilities
